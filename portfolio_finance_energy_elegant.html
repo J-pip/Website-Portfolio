@@ -1,0 +1,369 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --navy:#0d1b2a;
+    --navy2:#162032;
+    --gold:#b8935a;
+    --gold-light:#d4af7a;
+    --cream:#f8f6f1;
+    --cream2:#ede9e0;
+    --muted:#8a8278;
+    --serif:'Cormorant Garamond',serif;
+    --sans:'Inter',sans-serif;
+  }
+  body{background:var(--cream);color:var(--navy);font-family:var(--sans);font-weight:300;overflow-x:hidden;}
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.75rem 4rem;
+    border-bottom:1px solid rgba(13,27,42,0.08);
+    background:var(--cream);
+    position:sticky;top:0;z-index:100;
+  }
+  .nav-logo{font-family:var(--serif);font-size:1.2rem;font-weight:400;letter-spacing:0.05em;color:var(--navy);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{font-size:11px;text-decoration:none;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
+  .nav-links a:hover{color:var(--navy);}
+
+  .hero{
+    display:grid;grid-template-columns:1fr 1fr;
+    padding:6rem 4rem 5rem;gap:5rem;align-items:center;
+    border-bottom:1px solid rgba(13,27,42,0.08);
+  }
+  .hero-eyebrow{
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:2rem;
+    opacity:0;animation:fadeUp 0.6s 0.2s ease forwards;
+  }
+  .hero-name{
+    font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.5rem);
+    font-weight:300;line-height:1.1;
+    opacity:0;animation:fadeUp 0.7s 0.35s ease forwards;
+  }
+  .hero-name em{font-style:italic;color:var(--gold);}
+  .hero-tagline{
+    font-size:14px;color:var(--muted);line-height:1.8;margin-top:1.5rem;max-width:380px;
+    opacity:0;animation:fadeUp 0.7s 0.5s ease forwards;
+  }
+  .hero-cta{
+    display:flex;gap:1rem;margin-top:2.5rem;
+    opacity:0;animation:fadeUp 0.7s 0.65s ease forwards;
+  }
+  .btn-primary{
+    background:var(--navy);color:var(--cream);
+    padding:0.75rem 2rem;font-family:var(--sans);
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    border:none;cursor:pointer;transition:background 0.2s;
+  }
+  .btn-primary:hover{background:var(--gold);}
+  .btn-ghost{
+    background:transparent;color:var(--navy);
+    padding:0.75rem 2rem;font-family:var(--sans);
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    border:1px solid rgba(13,27,42,0.3);cursor:pointer;transition:border-color 0.2s,color 0.2s;
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  .hero-right{opacity:0;animation:fadeIn 1s 0.7s ease forwards;}
+  .data-card{background:var(--navy);color:var(--cream);padding:2rem 2rem 1.5rem;}
+  .data-card-header{
+    font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:1.5rem;
+  }
+  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);}
+  .market-cell{background:var(--navy2);padding:1rem;}
+  .market-ticker{font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.35rem;}
+  .market-price{font-family:var(--serif);font-size:1.5rem;font-weight:300;}
+  .market-change{font-size:11px;margin-top:0.25rem;}
+  .up{color:#6ab187;} .down{color:#c0605a;}
+  .data-footer{font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.08em;margin-top:1rem;}
+
+  section{padding:5rem 4rem;}
+  .section-rule{
+    display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem;
+  }
+  .section-rule-line{height:1px;width:40px;background:var(--gold);}
+  .section-rule-label{
+    font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);
+  }
+  .section-title{
+    font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);
+    font-weight:300;line-height:1.15;margin-bottom:3rem;
+  }
+  .section-title em{font-style:italic;}
+
+  .expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(13,27,42,0.08);}
+  .expertise-card{
+    background:var(--cream);padding:2.5rem 2rem;
+    transition:background 0.3s;cursor:default;
+  }
+  .expertise-card:hover{background:var(--navy);color:var(--cream);}
+  .expertise-card:hover .exp-label{color:var(--gold);}
+  .expertise-card:hover .exp-title{color:var(--cream);}
+  .expertise-card:hover .exp-desc{color:rgba(255,255,255,0.5);}
+  .expertise-card:hover .exp-skills li{border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);}
+  .exp-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+  .exp-title{font-family:var(--serif);font-size:1.5rem;font-weight:400;margin-bottom:1rem;transition:color 0.3s;}
+  .exp-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;transition:color 0.3s;}
+  .exp-skills{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+  .exp-skills li{
+    font-size:11px;letter-spacing:0.05em;color:var(--muted);
+    padding-bottom:0.5rem;border-bottom:1px solid rgba(13,27,42,0.08);
+    transition:border-color 0.3s,color 0.3s;
+  }
+
+  .work-section{background:var(--navy2);}
+  .work-section .section-title{color:var(--cream);}
+  .work-section .section-rule-label{color:var(--gold);}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.04);}
+  .work-card{
+    background:var(--navy);padding:2.5rem 2rem;
+    position:relative;overflow:hidden;
+    transition:background 0.3s;cursor:default;
+  }
+  .work-card:hover{background:#1e2d3e;}
+  .work-card::after{
+    content:'';position:absolute;left:0;bottom:0;top:0;
+    width:3px;background:var(--gold);
+    transform:scaleY(0);transform-origin:bottom;
+    transition:transform 0.35s ease;
+  }
+  .work-card:hover::after{transform:scaleY(1);}
+  .work-num{font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.2);margin-bottom:1.25rem;}
+  .work-title{font-family:var(--serif);font-size:1.35rem;font-weight:400;color:var(--cream);margin-bottom:0.75rem;}
+  .work-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:1.5rem;}
+  .work-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .work-tag{
+    font-size:10px;letter-spacing:0.05em;
+    border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.35);
+    padding:3px 10px;
+  }
+
+  .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .about-quote{
+    font-family:var(--serif);font-size:1.5rem;font-weight:300;font-style:italic;
+    line-height:1.5;color:var(--navy);border-left:2px solid var(--gold);padding-left:2rem;
+    margin-bottom:2rem;
+  }
+  .about-body{font-size:14px;color:var(--muted);line-height:1.9;}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+  .stat-item{border-top:1px solid var(--gold);padding-top:1rem;}
+  .stat-num{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--navy);}
+  .stat-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:0.25rem;}
+
+  .contact-section{background:var(--navy);}
+  .contact-section .section-title{color:var(--cream);}
+  .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .contact-sub{font-size:14px;color:rgba(255,255,255,0.4);line-height:1.8;margin-top:1rem;}
+  .contact-list{display:flex;flex-direction:column;gap:1px;}
+  .contact-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.25rem 1.5rem;background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.06);
+    cursor:pointer;transition:background 0.2s,border-color 0.2s;
+    text-decoration:none;color:inherit;
+  }
+  .contact-item:hover{background:rgba(255,255,255,0.06);border-color:var(--gold);}
+  .ci-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+  .ci-arrow{color:var(--gold);font-size:16px;}
+
+  footer{
+    background:var(--navy);border-top:1px solid rgba(255,255,255,0.05);
+    padding:1.75rem 4rem;display:flex;justify-content:space-between;align-items:center;
+  }
+  .footer-name{font-family:var(--serif);font-size:1rem;font-weight:300;color:rgba(255,255,255,0.35);}
+  .footer-copy{font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.2);}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes tickerUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+
+<nav>
+  <div class="nav-logo">Jasper Zeender</div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('expertise').scrollIntoView({behavior:'smooth'})">Expertise</a></li>
+    <li><a onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">Work</a></li>
+    <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Finance · Business Analytics · Energy</div>
+    <h1 class="hero-name">Data-driven<br>decisions for<br><em>complex markets.</em></h1>
+    <p class="hero-tagline">I help organisations at the intersection of financial strategy, analytics, and the energy transition make sense of their most critical decisions.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">View Work</button>
+      <button class="btn-ghost">Get in Touch</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="data-card">
+      <div class="data-card-header">Live Market Snapshot</div>
+      <div class="market-grid" id="marketGrid">
+        <div class="market-cell"><div class="market-ticker">WTI CRUDE</div><div class="market-price" id="p1">—</div><div class="market-change" id="c1">loading...</div></div>
+        <div class="market-cell"><div class="market-ticker">S&P 500</div><div class="market-price" id="p2">—</div><div class="market-change" id="c2">loading...</div></div>
+        <div class="market-cell"><div class="market-ticker">NATURAL GAS</div><div class="market-price" id="p3">—</div><div class="market-change" id="c3">loading...</div></div>
+        <div class="market-cell"><div class="market-ticker">EUR/USD</div><div class="market-price" id="p4">—</div><div class="market-change" id="c4">loading...</div></div>
+      </div>
+      <div class="data-footer" id="mktFooter">Fetching live data...</div>
+    </div>
+  </div>
+</div>
+
+<section id="expertise">
+  <div class="section-rule reveal"><div class="section-rule-line"></div><div class="section-rule-label">Areas of Expertise</div></div>
+  <div class="section-title reveal">Three domains,<br><em>one perspective.</em></div>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="exp-label">01 — Finance</div>
+      <div class="exp-title">Financial Strategy</div>
+      <p class="exp-desc">Structuring capital, evaluating risk, and building financial models that hold up under real-world pressure.</p>
+      <ul class="exp-skills">
+        <li>Financial modelling & valuation</li>
+        <li>Portfolio risk management</li>
+        <li>M&A due diligence</li>
+        <li>Capital structure advisory</li>
+      </ul>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.1s">
+      <div class="exp-label">02 — Analytics</div>
+      <div class="exp-title">Business Analytics</div>
+      <p class="exp-desc">Turning complex datasets into clear narratives and actionable strategy for executive stakeholders.</p>
+      <ul class="exp-skills">
+        <li>Dashboards & KPI frameworks</li>
+        <li>Predictive modelling (Python/R)</li>
+        <li>SQL & data pipeline design</li>
+        <li>TypeScript-based reporting tools</li>
+      </ul>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.2s">
+      <div class="exp-label">03 — Energy</div>
+      <div class="exp-title">Energy Markets</div>
+      <p class="exp-desc">Deep familiarity with commodity markets, energy transition economics, and infrastructure investment.</p>
+      <ul class="exp-skills">
+        <li>Oil & gas asset valuation</li>
+        <li>Renewable energy economics</li>
+        <li>Carbon markets & ESG metrics</li>
+        <li>Power market modelling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <div class="section-rule reveal"><div class="section-rule-line"></div><div class="section-rule-label">Selected Projects</div></div>
+  <div class="section-title reveal">Recent <em>engagements.</em></div>
+  <div class="work-grid">
+    <div class="work-card reveal">
+      <div class="work-num">01</div>
+      <div class="work-title">Energy Portfolio Risk Engine</div>
+      <p class="work-desc">Built a TypeScript + Node.js platform to model price risk across a 12-asset oil & gas portfolio, integrating live commodity feeds.</p>
+      <div class="work-tags"><span class="work-tag">TypeScript</span><span class="work-tag">React</span><span class="work-tag">Node.js</span><span class="work-tag">D3</span></div>
+    </div>
+    <div class="work-card reveal" style="transition-delay:0.1s">
+      <div class="work-num">02</div>
+      <div class="work-title">M&A Analytics Dashboard</div>
+      <p class="work-desc">Executive-facing Next.js dashboard consolidating financial due diligence data across 6 acquisition targets, reducing review time by 40%.</p>
+      <div class="work-tags"><span class="work-tag">Next.js</span><span class="work-tag">PostgreSQL</span><span class="work-tag">Prisma</span><span class="work-tag">Zod</span></div>
+    </div>
+    <div class="work-card reveal" style="transition-delay:0.15s">
+      <div class="work-num">03</div>
+      <div class="work-title">Carbon Market Forecasting Tool</div>
+      <p class="work-desc">Python-backed REST API with a TypeScript frontend for modelling carbon credit price scenarios under EU ETS regulatory shifts.</p>
+      <div class="work-tags"><span class="work-tag">TypeScript</span><span class="work-tag">FastAPI</span><span class="work-tag">Python</span><span class="work-tag">tRPC</span></div>
+    </div>
+    <div class="work-card reveal" style="transition-delay:0.2s">
+      <div class="work-num">04</div>
+      <div class="work-title">KPI Intelligence Platform</div>
+      <p class="work-desc">Company-wide analytics layer built on dbt + TypeScript, surfacing real-time operational KPIs from 4 source systems into a single pane.</p>
+      <div class="work-tags"><span class="work-tag">TypeScript</span><span class="work-tag">dbt</span><span class="work-tag">Vite</span><span class="work-tag">Recharts</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-quote">"The best models don't just answer questions — they reveal which questions you should have been asking."</div>
+      <p class="about-body">With a background spanning investment banking, energy consultancy, and data engineering, I sit at a rare intersection. I build tools that don't just visualise data — they inform multi-million pound decisions.<br><br>Currently open to senior advisory, fractional CTO, and project-based engagements.</p>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Years of experience</div></div>
+      <div class="stat-item"><div class="stat-num">$2B+</div><div class="stat-label">Assets modelled</div></div>
+      <div class="stat-item"><div class="stat-num">14</div><div class="stat-label">Client engagements</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Core domains</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-rule reveal"><div class="section-rule-line"></div><div class="section-rule-label">Contact</div></div>
+      <div class="section-title reveal" style="color:var(--cream);">Let's talk about your <em>next project.</em></div>
+      <p class="contact-sub reveal">I take on a small number of engagements at a time to ensure every client gets focused attention.</p>
+    </div>
+    <div class="contact-list reveal">
+      <a class="contact-item" href="mailto:jasperzeender02@gmail.com"><span class="ci-label">Email</span><span class="ci-arrow">→</span></a>
+      <a class="contact-item" href="#"><span class="ci-label">LinkedIn</span><span class="ci-arrow">→</span></a>
+      <a class="contact-item" href="#"><span class="ci-label">GitHub</span><span class="ci-arrow">→</span></a>
+      <a class="contact-item" href="#"><span class="ci-label">Download CV</span><span class="ci-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Jasper Zeender</div>
+  <div class="footer-copy">© 2026 · Built with TypeScript & React</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+async function loadMarkets() {
+  const symbols = [
+    {id:'CL=F',p:'p1',c:'c1'},
+    {id:'^GSPC',p:'p2',c:'c2'},
+    {id:'NG=F',p:'p3',c:'c3'},
+    {id:'EURUSD=X',p:'p4',c:'c4'},
+  ];
+  const fmt = (n,d=2) => Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  try {
+    const res = await fetch('https://query1.finance.yahoo.com/v7/finance/quote?symbols=CL%3DF%2C%5EGSPC%2CNG%3DF%2CEURUSD%3DX&fields=regularMarketPrice,regularMarketChangePercent');
+    const data = await res.json();
+    const quotes = data.quoteResponse.result;
+    quotes.forEach((q,i) => {
+      const chg = q.regularMarketChangePercent;
+      const price = q.regularMarketPrice;
+      document.getElementById(symbols[i].p).textContent = fmt(price, i===2?3:2);
+      const cel = document.getElementById(symbols[i].c);
+      cel.textContent = (chg>=0?'+':'')+fmt(chg,2)+'%';
+      cel.className = 'market-change '+(chg>=0?'up':'down');
+    });
+    document.getElementById('mktFooter').textContent = 'Live · Updated ' + new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  } catch {
+    ['p1','p2','p3','p4'].forEach((id,i) => {
+      const vals = ['73.42','5,812','2.186','1.0841'];
+      const chgs = ['+0.34%','+0.18%','-1.22%','-0.05%'];
+      const isUp = [true,true,false,false];
+      document.getElementById(id).textContent = vals[i];
+      const cel = document.getElementById(['c1','c2','c3','c4'][i]);
+      cel.textContent = chgs[i];
+      cel.className = 'market-change '+(isUp[i]?'up':'down');
+    });
+    document.getElementById('mktFooter').textContent = 'Indicative prices · Live feed unavailable in preview';
+  }
+}
+loadMarkets();
+</script>
